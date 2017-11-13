@@ -35,15 +35,7 @@
 	<div class="image"></div>
 	<div class="row">
 		<div class="col-md-4"></div>
-		<div class="col-md-4" style="text-align: center; color: red"><?php
-		session_start();
-		if(isset($_SESSION['msg']))
-		{
-			echo $_SESSION['msg'];
-			unset($_SESSION['msg']);
-		}
-		?>
-		</div>
+		
 		<div class="col-md-4"></div>
 	</div>
 	<nav class="navbar navbar-inverse navbar-fixed-top">
@@ -81,11 +73,11 @@
 	    <form action="action_signup.php" method="POST">
 	      <div class="form-group col-md-6">
 		  	<label for="first">First Name:</label>
-	      	<input type="text" name="first-name" id="first-name" required placeholder="John" class="form-control">
+	      	<input type="text" name="first-name" id="first-name" required placeholder="Steve" class="form-control">
 		  </div>
 		  <div class="form-group col-md-6">
 		  	<label for="last">Last Name:</label>
-	      	<input type="text" name="last-name" id="last-name" required placeholder="Smith" class="form-control">
+	      	<input type="text" name="last-name" id="last-name" required placeholder="Jobs" class="form-control">
 		  </div>
 	      <div class="form-group col-md-6">
 		    <label for="mobile">AgentID:</label>
@@ -114,6 +106,15 @@
   		  	<button type="submit" class="btn btn-primary">Get Me Registered</button>
   		  </div>
 		</form> 
+		<div class="col-md-4" style="text-align: center; color: red"><?php
+		session_start();
+		if(isset($_SESSION['msg']))
+		{
+			echo $_SESSION['msg'];
+			unset($_SESSION['msg']);
+		}
+		?>
+		</div>
 	</div>
 	</div>
   </div>
