@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>FBI - Log In</title>
+	<title>FBI</title>
 		<meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,13 +34,14 @@
 
 </head>
 <body>
-	<div class="container"></div>
+	<?php 
+  session_start();
+  if(!isset($_SESSION['user'])){
+    $_SESSION["msg"]="Your session has expired";
+    header("location:login.php");
+  }
+?>
 	<div class="image"></div>
-	<div class="row">
-		<div class="col-md-4"></div>
-
-		<div class="col-md-4"></div>
-	</div>
 	<nav class="navbar navbar-inverse navbar-fixed-top">
 		<div class="container">
 			<div class="navbar-header">
@@ -58,8 +59,8 @@
 					<li><a href="contact.php">Contact</a></li>
 				</ul>
 				<ul class="nav navbar-nav navbar-right">
-					<li><a href="admin_login.php">Admin Login</a></li>
-					<li><a href="login.php">Login</a></li>
+					<li><a href="admin_client.php">Profile</a></li>
+					<li><a href="logout.php">Logout</a></li>
 				</ul>
 			</div>
 		</div>
@@ -88,21 +89,12 @@
   		  	<button type="submit" class="btn btn-primary" style="color: black;">Delete</button>
   		  </div>
 		</form>
-		<div class="col-md-4" style="text-align: center; color: green"><?php
+		<div class="col-md-4" style="text-align: center; color: red"><?php
 		session_start();
 		if(isset($_SESSION['message']))
 		{
 			echo $_SESSION['message'];
 			unset($_SESSION['message']);
-		}
-		?>
-		</div>
-		<div class="col-md-4" style="text-align: center; color: red"><?php
-		session_start();
-		if(isset($_SESSION['msg']))
-		{
-			echo $_SESSION['msg'];
-			unset($_SESSION['msg']);
 		}
 		?>
 		</div>
